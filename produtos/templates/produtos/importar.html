@@ -1,0 +1,14 @@
+{% extends 'produtos/base.html' %}
+{% block title %}Importar Planilha{% endblock %}
+{% block content %}
+<div class='card p-4 shadow-sm'>
+    <h3 class='mb-3'>Importar Planilha de Produtos</h3>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <input type="file" name="arquivo" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Importar</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Sistema de Estoque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white p-4 flex justify-between items-center">
+      <div class="font-bold text-xl">Sistema de Estoque</div>
+      <div>
+          <a href="{% url 'admin:index' %}" class="px-3 hover:underline">Admin</a>
+          <a href="{% url 'logout' %}" class="px-3 hover:underline">Sair</a>
+      </div>
+  </nav>
+
+  <!-- Conteúdo -->
+  <main class="flex-grow container mx-auto p-6">
+      <h1 class="text-3xl font-bold mb-6">Bem-vindo ao Sistema</h1>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+          <!-- Card Produtos -->
+          <a href="{% url 'produtos:produto_list' %}" class="bg-white rounded-lg shadow hover:shadow-lg p-6 flex flex-col items-center transition">
+              <img src="{% static 'produtos/icons/produto.svg' %}" alt="Produtos" class="w-16 h-16 mb-4">
+              <span class="text-lg font-semibold">Produtos</span>
+          </a>
+
+          <!-- Card Obras -->
+          <a href="{% url 'produtos:obra_list' %}" class="bg-white rounded-lg shadow hover:shadow-lg p-6 flex flex-col items-center transition">
+              <img src="{% static 'produtos/icons/obra.svg' %}" alt="Obras" class="w-16 h-16 mb-4">
+              <span class="text-lg font-semibold">Obras</span>
+          </a>
+
+          <!-- Card Movimentações -->
+          <a href="{% url 'produtos:mov_list' %}" class="bg-white rounded-lg shadow hover:shadow-lg p-6 flex flex-col items-center transition">
+              <img src="{% static 'produtos/icons/movimentacao.svg' %}" alt="Movimentações" class="w-16 h-16 mb-4">
+              <span class="text-lg font-semibold">Movimentações</span>
+          </a>
+
+          <!-- Você pode adicionar mais módulos aqui -->
+      </div>
+  </main>
+
+</body>
+</html>

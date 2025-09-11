@@ -1,0 +1,35 @@
+{% extends 'produtos/base.html' %}
+{% block title %}Movimentar Produto{% endblock %}
+{% block content %}
+<div class='card p-4 shadow-sm'>
+    <h3 class='mb-3'>Movimentar Produto</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Produto:</label>
+            <select name="produto" class="form-select">
+                {% for p in produtos %}
+                <option value="{{ p.id }}">{{ p.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tipo:</label>
+            <select name="tipo" class="form-select">
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
+                <option value="devolucao">Devolução</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Quantidade:</label>
+            <input type="number" name="quantidade" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Observações:</label>
+            <textarea name="observacoes" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Registrar</button>
+    </form>
+</div>
+{% endblock %}
